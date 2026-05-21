@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-orbitron), sans-serif;
+  
+  --color-neon-pink: #ff007f;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-purple: #9d00ff;
+  --color-cyber-dark: #020204;
+  --color-cyber-card: #0b0b12;
+
+  --animate-neon-pulse: neon-pulse 2s infinite alternate;
+  --animate-grid-move: grid-move 20s linear infinite;
+
+  @keyframes neon-pulse {
+    from {
+      box-shadow: 0 0 4px rgba(0, 240, 255, 0.4), 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+    to {
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.8), 0 0 24px rgba(0, 240, 255, 0.4);
+    }
+  }
+
+  @keyframes grid-move {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 0 40px;
+    }
+  }
+}
+
+:root {
+  --background: #020204;
+  --foreground: #f0f0f5;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom grid background */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  background-position: center;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Neon glow card effects */
+.neon-card-cyan {
+  background: rgba(11, 11, 18, 0.6);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-card-cyan:hover {
+  border-color: rgba(0, 240, 255, 0.8);
+  box-shadow: 
+    0 0 25px rgba(0, 240, 255, 0.35), 
+    inset 0 0 15px rgba(0, 240, 255, 0.1);
+  transform: translateY(-6px);
+}
+
+.neon-card-pink {
+  background: rgba(11, 11, 18, 0.6);
+  border: 1px solid rgba(255, 0, 127, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-card-pink:hover {
+  border-color: rgba(255, 0, 127, 0.8);
+  box-shadow: 
+    0 0 25px rgba(255, 0, 127, 0.35), 
+    inset 0 0 15px rgba(255, 0, 127, 0.1);
+  transform: translateY(-6px);
+}
+
+.neon-card-purple {
+  background: rgba(11, 11, 18, 0.6);
+  border: 1px solid rgba(157, 0, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neon-card-purple:hover {
+  border-color: rgba(157, 0, 255, 0.8);
+  box-shadow: 
+    0 0 25px rgba(157, 0, 255, 0.35), 
+    inset 0 0 15px rgba(157, 0, 255, 0.1);
+  transform: translateY(-6px);
+}
+
+/* Glowing text */
+.glow-text-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+.glow-text-pink {
+  text-shadow: 0 0 8px rgba(255, 0, 127, 0.6);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 8px rgba(157, 0, 255, 0.6);
+}
+
+/* Cyberpunk scanline effect */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.06),
+    rgba(0, 255, 0, 0.02),
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* Glowing button style */
+.btn-vibe {
+  position: relative;
+  background: linear-gradient(135deg, #ff007f 0%, #9d00ff 50%, #00f0ff 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 0 8px rgba(255, 0, 127, 0.3), 
+    0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.btn-vibe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: all 0.6s ease;
+}
+
+.btn-vibe:hover::before {
+  left: 100%;
+}
+
+.btn-vibe:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 0 20px rgba(255, 0, 127, 0.8),
+    0 0 40px rgba(0, 240, 255, 0.6),
+    inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.btn-vibe:active {
+  transform: translateY(1px) scale(0.98);
+}
